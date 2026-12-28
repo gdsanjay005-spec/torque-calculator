@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Torque Calculator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #eef3f6; color: #182b3a; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 860px; margin: 40px auto; padding: 24px; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; }
+    .eyebrow { color: #17665d; font-weight: 700; letter-spacing: .1em; font-size: .8rem; }
+    .card { background: white; border: 1px solid #d3dfe5; border-radius: 16px; padding: 24px; margin-top: 20px; }
+    .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+    label { display: block; font-weight: 600; }
+    input, select, button { font: inherit; border-radius: 8px; padding: 10px; border: 1px solid #a5b8c2; }
+    input, select { width: 100%; margin-top: 6px; background: white; color: #182b3a; }
+    button { background: #17665d; color: white; border: 0; cursor: pointer; margin-top: 18px; padding-inline: 22px; }
+    .result { background: #123e48; color: white; }
+    #answer { font-size: 2.2rem; font-weight: 700; }
+    #error { color: #a21c26; }
+    svg { width: 100%; max-height: 220px; display: block; }
+    .muted { color: #465e6c; }
+    :focus-visible { outline: 3px solid #df8d28; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">MECHANICAL ENGINEERING TOOL</div>
+  <h1>Torque Calculator</h1>
+  <p class="muted">Calculate the turning effect of a force about a pivot.</p>
+  <form class="card" id="calculator">
+    <div class="fields">
+      <label>Force (N)<input id="force" type="number" min="0" step="any" value="100" required></label>
+      <label>Distance from pivot<input id="distance" type="number" min="0" step="any" value="0.5" required></label>
+      <label>Distance unit<select id="unit"><option value="m">Metres (m)</option><option value="cm">Centimetres (cm)</option><option value="mm">Millimetres (mm)</option></select></label>
+      <label>Angle (degrees)<input id="angle" type="number" min="0" max="180" step="any" value="90" required></label>
+    </div>
+    <button type="submit">Calculate torque</button>
+    <p id="error" role="alert" hidden></p>
+  </form>
+  <section class="card result" aria-live="polite">
+    <div>Torque magnitude</div>
+    <div id="answer">50 N·m</div>
+    <div id="formula">τ = r × F × sin(θ)</div>
+  </section>
+  <section class="card">
+    <h2>How it works</h2>
+    <svg viewBox="0 0 360 180" role="img" aria-label="Illustration of a pivot, lever arm and force at an angle">
+      <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#c25d1a"/></marker></defs>
+      <path d="M50 120 H220" stroke="#315766" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="50" cy="120" r="10" fill="#17665d"/>
+      <line id="forceArrow" x1="220" y1="120" x2="220" y2="40" stroke="#c25d1a" stroke-width="4" marker-end="url(#arrow)"/>
+      <text x="26" y="151" fill="#182b3a" font-size="13">Pivot</text>
+      <text x="104" y="143" fill="#182b3a" font-size="13">Distance r</text>
+      <text x="260" y="25" fill="#a84c12" font-size="13">Force F</text>
+    </svg>
+    <p>Torque magnitude is <strong>τ = rF sin(θ)</strong>. The angle θ is between the direction from the pivot to the force application point and the force. A 90° angle gives the largest torque for the same force and distance.</p>
+    <p class="muted">The drawing is illustrative and is not to scale. This tool reports magnitude only.</p>
+  </section>
+</main>
+<script src="torque.js"></script>
+</body>
+</html>
